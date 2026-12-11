@@ -1,0 +1,14 @@
+{
+  "name": "occasion-stylist",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Occasion dressing demo: one sentence in, a complete outfit out, assembled from a simulated fashion catalogue and checked against budget, sizes and delivery dates.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
