@@ -4,7 +4,13 @@ Type an occasion, a budget and a deadline. Get a complete outfit: main piece, sh
 
 Built for the Sarvam take-home (case study 2). The AI is Sarvam's; the catalogue is simulated.
 
-![The page after one request](docs/screenshot.png)
+## Status of this build
+
+**The deployed demo runs rules-only.** No Sarvam key is configured on the live instance, so `lib/stylist.js` picks the outfits and the page says "demo mode, no key" in the corner.
+
+The model integration is written and tested against a stubbed Sarvam response (`scripts/test-model-path.mjs`), but it has **not** yet been exercised against the live Sarvam API from the public deployment. Set `SARVAM_API_KEY` in the host's environment and it switches to the model; that path is unverified until a real call is made and checked.
+
+![The page after one request, in rules-only mode](docs/screenshot.png)
 
 ## Run it
 
@@ -32,7 +38,7 @@ No dependencies and no build step. Node 18 or newer.
 | Voice input (Hinglish, code-mixed) | `saaras:v4`, `mode: codemix` | `POST /speech-to-text` |
 | Read the look aloud (optional) | `bulbul:v2` | `POST /text-to-speech` |
 
-The key stays on the server. Chat is OpenAI-compatible, so the request is a plain `messages` array with an `api-subscription-key` header.
+That is the wiring in the code. Endpoint paths, model ids and the `api-subscription-key` header were checked against Sarvam's current API docs; none of it has been exercised against the live API from this deployment yet. The key stays on the server and is never sent to the browser.
 
 ## The point of the build
 
@@ -46,7 +52,9 @@ With no key, `lib/stylist.js` picks instead of the model, and the page says so i
 
 ## What is simulated
 
-The catalogue: 24 pieces, their prices, per-size stock and delivery estimates. There is no merchant, no cart, no payment and no order. The Sarvam calls and the verification are real.
+The catalogue: 24 pieces, their prices, per-size stock and delivery estimates. There is no merchant, no cart, no payment and no order.
+
+The verification, the budget repair and the delivery maths are real code, running on every request. The Sarvam client is real code too, but as deployed it is not being called: the live build is in rules-only mode until a key is set.
 
 ## Test
 

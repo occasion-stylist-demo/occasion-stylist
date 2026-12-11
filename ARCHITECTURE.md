@@ -2,6 +2,8 @@
 
 A one-line request becomes a complete outfit, checked against price, stock, size and the day it lands.
 
+> **As deployed, this build runs rules-only.** No Sarvam key is set on the live instance, so `lib/stylist.js` does the picking and the page shows "demo mode, no key". The model layer below is written and tested against a stubbed Sarvam response; a live Sarvam call from the deployment has not been verified yet.
+
 ```
 browser  ──text or voice──▶  server (Node)  ──brief──▶  Sarvam chat model
    ▲                             │                          │
@@ -28,6 +30,8 @@ The same handler runs locally, on Render, and as a Vercel function. It owns thre
 - **The checks** (`lib/stylist.js`): verifies every pick, repairs the budget, fills empty slots, and produces the pass/warn/fail list.
 
 ## 3. The model (Sarvam)
+
+The table below is the intended wiring, and what the code calls when `SARVAM_API_KEY` is set.
 
 | What | Model | Where |
 | --- | --- | --- |
@@ -58,7 +62,8 @@ With no key set, the rules in `lib/stylist.js` do the picking instead and the pa
 
 ## What is real and what is not
 
-- **Real:** the Sarvam calls, the verification, the budget repair, the delivery maths.
+- **Real and running on every request:** the verification, the budget repair, the delivery maths.
+- **Written, tested against a stub, not yet run against Sarvam:** the two chat calls and the speech calls. Endpoint paths, model ids and the `api-subscription-key` header were checked against Sarvam's current docs, but as deployed the app has no key and makes no Sarvam request.
 - **Simulated:** the catalogue, the stock, the delivery estimates. There is no merchant, no cart and no order. Nothing is charged and nothing ships.
 - **Not built yet:** a real catalogue API, brand size charts, returns data, streaming replies, and an eval set of, say, fifty briefs to measure how often the outfit is actually wearable.
 
